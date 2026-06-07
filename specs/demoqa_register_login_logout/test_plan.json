@@ -1,0 +1,64 @@
+{
+  "ticketId": "demoqa_register_login_logout",
+  "title": "DemoQA Book Store Register/Login/Logout",
+  "baseUrl": "https://demoqa.com",
+  "scenarios": [
+    {
+      "id": "TC-01",
+      "title": "Register a new user and navigate back to login",
+      "priority": "High",
+      "type": "Positive",
+      "steps": [
+        "Navigate to /register",
+        "Enter valid First Name, Last Name, UserName, and Password",
+        "Click Register",
+        "Verify success confirmation",
+        "Click Back to Login",
+        "Verify the page URL is /login"
+      ],
+      "data": {
+        "firstName": "Demo",
+        "lastName": "QA",
+        "userName": "demoqa_user_<timestamp>",
+        "password": "ValidPass1!"
+      },
+      "risk": "Medium due to the registration page containing reCAPTCHA; automation uses API-backed user creation instead of UI captcha completion."
+    },
+    {
+      "id": "TC-02",
+      "title": "Login with the newly registered user",
+      "priority": "High",
+      "type": "Positive",
+      "steps": [
+        "Navigate to /login",
+        "Enter the generated UserName and Password",
+        "Click Login",
+        "Verify the page URL is /profile",
+        "Verify the profile page displays the logged-in username and Logout button"
+      ],
+      "data": {
+        "userName": "demoqa_user_<timestamp>",
+        "password": "ValidPass1!"
+      },
+      "risk": "Low if API-created credentials are valid and the login flow remains stable."
+    },
+    {
+      "id": "TC-03",
+      "title": "Logout ends the session and protects the profile page",
+      "priority": "High",
+      "type": "Edge",
+      "steps": [
+        "Log in with valid credentials",
+        "Click Logout on the profile page",
+        "Verify the page URL is /login",
+        "Navigate to /profile",
+        "Verify the unauthenticated profile state is shown"
+      ],
+      "data": {
+        "userName": "demoqa_user_<timestamp>",
+        "password": "ValidPass1!"
+      },
+      "risk": "Medium because logout protection may expose an unauthenticated landing state instead of a redirect."
+    }
+  ]
+}

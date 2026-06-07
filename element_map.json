@@ -1,0 +1,24 @@
+{
+  "ticketId": "demoqa_register_login_logout",
+  "baseUrl": "https://demoqa.com",
+  "pages": {
+    "register": {
+      "firstName": { "strategy": "placeholder", "value": "First Name" },
+      "lastName": { "strategy": "placeholder", "value": "Last Name" },
+      "userName": { "strategy": "placeholder", "value": "UserName" },
+      "password": { "strategy": "placeholder", "value": "Password" },
+      "registerButton": { "strategy": "role", "value": "button[name='Register']" },
+      "backToLoginLink": { "strategy": "role", "value": "button[name='Back to Login']" }
+    },
+    "login": {
+      "userName": { "strategy": "placeholder", "value": "UserName" },
+      "password": { "strategy": "placeholder", "value": "Password" },
+      "loginButton": { "strategy": "role", "value": "button[name='Login']" },
+      "newUserButton": { "strategy": "role", "value": "button[name='New User']" }
+    },
+    "profile": {
+      "userNameValue": { "strategy": "locator", "value": ".profile-wrapper" },
+      "logoutButton": { "strategy": "role", "value": "button[name='Logout']" }
+    }
+  }
+}

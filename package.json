@@ -1,0 +1,17 @@
+{
+  "name": "agentic_e2e_workflow_testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:demoqa": "npx playwright test tests/demoqa-register-login-logout.spec.ts --reporter=html,json,list --output=./test-results/ --trace=on-first-retry"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.2"
+  }
+}
